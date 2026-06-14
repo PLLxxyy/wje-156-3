@@ -1,3 +1,5 @@
+import { MaintenanceReport, ScheduleShift } from './types';
+
 const BASE = '/api';
 
 function getToken(): string | null {
@@ -124,4 +126,32 @@ export function exportScheduleCSV(year: number, month: number) {
 export function exportAttendanceCSV(year: number, month: number) {
   const prefix = `${year}-${String(month).padStart(2, '0')}`;
   return downloadCSV(`/stats/export/attendance?year=${year}&month=${month}`, `attendance-${prefix}.csv`);
+}
+
+// Maintenance
+export function getCurrentShift() {
+  return request<ScheduleShift | null>('/maintenance/current');
+}
+
+export function submitMaintenance(data: { fault_description: string; fault_location: string }) {
+  return request<{ message: string; report: MaintenanceReport }>('/maintenance', {
+    method: 'POST',
+    body: JSON.stringify(data),
+  });
+}
+
+export function getMyMaintenance() {
+  return request<MaintenanceReport[]>('/maintenance/mine');
+}
+
+export function getAllMaintenance(status?: string) {
+  const params = status ? `?status=${status}` : '';
+  return request<MaintenanceReport[]>(`/maintenance${params}`);
+}
+
+export function updateMaintenanceStatus(id: number, status: string, handle_note?: string) {
+  return request<{ message: string; report: MaintenanceReport }>(`/maintenance/${id}/status`, {
+    method: 'PUT',
+    body: JSON.stringify({ status, handle_note }),
+  });
 }

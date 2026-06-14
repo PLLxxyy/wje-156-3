@@ -59,3 +59,29 @@ export interface AuthPayload {
   userId: number;
   role: 'admin' | 'driver';
 }
+
+export interface MaintenanceReport {
+  id: number;
+  schedule_id: number;
+  driver_id: number;
+  route_id: number;
+  fault_description: string;
+  fault_location: string;
+  fault_time: string;
+  status: 'pending' | 'processing' | 'resolved';
+  handled_by: number | null;
+  handled_at: string | null;
+  handle_note: string;
+  created_at: string;
+}
+
+export interface MaintenanceReportWithDetail extends MaintenanceReport {
+  driver_name: string;
+  driver_phone: string;
+  route_name: string;
+  route_no: string;
+  plate_no: string;
+  handled_by_name: string | null;
+  date: string;
+  shift: string;
+}

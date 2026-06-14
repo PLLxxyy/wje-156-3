@@ -55,6 +55,25 @@ export function initDatabase(): void {
       FOREIGN KEY (schedule_id) REFERENCES schedules(id),
       FOREIGN KEY (driver_id) REFERENCES users(id)
     );
+
+    CREATE TABLE IF NOT EXISTS maintenance_reports (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      schedule_id INTEGER NOT NULL,
+      driver_id INTEGER NOT NULL,
+      route_id INTEGER NOT NULL,
+      fault_description TEXT NOT NULL,
+      fault_location TEXT DEFAULT '',
+      fault_time TEXT NOT NULL,
+      status TEXT DEFAULT 'pending' CHECK(status IN ('pending', 'processing', 'resolved')),
+      handled_by INTEGER,
+      handled_at TEXT,
+      handle_note TEXT DEFAULT '',
+      created_at TEXT DEFAULT (datetime('now', 'localtime')),
+      FOREIGN KEY (schedule_id) REFERENCES schedules(id),
+      FOREIGN KEY (driver_id) REFERENCES users(id),
+      FOREIGN KEY (route_id) REFERENCES routes(id),
+      FOREIGN KEY (handled_by) REFERENCES users(id)
+    );
   `);
 
   // Seed data

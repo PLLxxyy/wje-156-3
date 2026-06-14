@@ -103,3 +103,49 @@ export const STATUS_LABELS: Record<string, string> = {
   absent: '缺勤',
   late_and_early: '迟到+早退',
 };
+
+export interface MaintenanceReport {
+  id: number;
+  schedule_id: number;
+  driver_id: number;
+  route_id: number;
+  fault_description: string;
+  fault_location: string;
+  fault_time: string;
+  status: 'pending' | 'processing' | 'resolved';
+  handled_by: number | null;
+  handled_at: string | null;
+  handle_note: string;
+  created_at: string;
+  driver_name: string;
+  driver_phone: string;
+  route_name: string;
+  route_no: string;
+  plate_no: string;
+  handled_by_name: string | null;
+  date: string;
+  shift: string;
+}
+
+export interface ScheduleShift {
+  schedule_id: number;
+  driver_id: number;
+  route_id: number;
+  date: string;
+  shift: 'morning' | 'afternoon' | 'night';
+  route_name: string;
+  route_no: string;
+  plate_no: string;
+}
+
+export const MAINTENANCE_STATUS_LABELS: Record<string, string> = {
+  pending: '待处理',
+  processing: '处理中',
+  resolved: '已解决',
+};
+
+export const MAINTENANCE_STATUS_CLASS: Record<string, string> = {
+  pending: 'tag-absent',
+  processing: 'tag-late',
+  resolved: 'tag-normal',
+};

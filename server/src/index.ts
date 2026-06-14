@@ -5,6 +5,7 @@ import authRoutes from './routes/auth';
 import scheduleRoutes from './routes/schedule';
 import attendanceRoutes from './routes/attendance';
 import statsRoutes from './routes/stats';
+import maintenanceRoutes from './routes/maintenance';
 import { authMiddleware } from './middleware/auth';
 
 const app = express();
@@ -22,6 +23,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/schedules', scheduleRoutes);
 app.use('/api/attendance', attendanceRoutes);
 app.use('/api/stats', statsRoutes);
+app.use('/api/maintenance', maintenanceRoutes);
 
 // Health check
 app.get('/api/health', (_req, res) => {
